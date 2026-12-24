@@ -24,3 +24,23 @@ jobs:
 
       - name: Run tests
         run: pytest -q tests/test_render.py tests/test_verify.py tests/test_anneal.py
+
+  # The model tests need torch; the CPU wheel keeps the install small.
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU torch
+        run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install the training stack
+        run: python -m pip install -r requirements.txt pytest
+
+      - name: Run training and generation tests
+        run: python -m pytest -q tests/test_asciilm.py tests/test_pipeline.py

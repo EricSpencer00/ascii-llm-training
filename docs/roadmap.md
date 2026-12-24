@@ -63,17 +63,14 @@ already available on Sophia).
 - Generation latency overhead from masking stays under 2x unconstrained
   decoding latency, measured on the same hardware.
 
-## P3 — RLVR / GRPO on a small open model, on Sophia — **scaffolded, running**
+## P3 — RLVR / GRPO on a small open model, on Sophia — **run, no held-out effect**
 
 `rlvr/{tasks,constrained,reward,train_grpo}.py` implement the task
 generator, constrained decoding, reward wrapper around
 `asciiart.verify.score`, and the GRPO training entry point
-(`python -m rlvr.train_grpo`). A short GRPO run (50 steps) is in progress on
-Sophia as of this writeup (PBS job 175612); see `results/summary.md` for the
-latest numbers and whether it has finished. Acceptance criteria (35/50
-images improved, no stratum regression, reward-hacking checks) are not yet
-evaluated — the run so far is a baseline-eval + short training smoke test,
-not the full acceptance run.
+(`python -m rlvr.train_grpo`). A 600-step run against the corrected reward
+showed no held-out improvement in a paired test (20 wins, 19 losses, 1 tie over
+40 tasks); see `results/summary.md`. The acceptance criteria below are not met.
 
 Train against the P1 verifier as reward, using constrained decoding from P2
 so the policy never has to learn width/charset constraints itself and can

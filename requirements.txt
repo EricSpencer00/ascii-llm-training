@@ -1,6 +1,9 @@
+# asciiart: converter, verifier, annealing
+numpy>=1.23
+pillow
+matplotlib  # supplies the monospace TTF asciiart/font.py falls back to
+# asciilm and the legacy OCR pipeline
+torch>=2.0
 pyfiglet>=0.8
 tqdm>=4.60
-numpy>=1.23
-pandas>=2.0
-torch>=2.0
 scikit-learn>=1.2

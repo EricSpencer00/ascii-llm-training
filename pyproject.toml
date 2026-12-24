@@ -16,6 +16,10 @@ dependencies = [
 test = [
     "pytest",
 ]
+train = [
+    "torch>=2.0",
+    "pyfiglet>=0.8",
+]
 
 [tool.setuptools.packages.find]
-include = ["asciiart*"]
+include = ["asciiart*", "asciilm*"]
